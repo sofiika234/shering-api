@@ -1,0 +1,5 @@
+RewriteEngine On
+RewriteRule ^(.*)$ api/$1 [L]
+
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
